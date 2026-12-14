@@ -3,33 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TXIRBIL Taller Conectado</title>
-  <!-- Tailwind CSS (estilos) desde la nube (CDN) -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="description" content="Mecanizado industrial: tecnología, precisión e innovación.">
+  <title>Mecanizado | Tecnología y precisión industrial</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body>
+  <main class="portada">
+    <div class="fondo" aria-hidden="true"></div>
+    <div class="capa" aria-hidden="true"></div>
 
-  <!-- CABECERA Y MENÚ (Sprint 1: añadid aquí los enlaces a vuestras páginas) -->
-  <header class="bg-slate-900 text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="font-bold text-lg">TXIRBIL <span class="text-amber-400">Taller Conectado</span></a>
-      <nav class="text-sm text-slate-300">Menú en construcción</nav>
-    </div>
-  </header>
+    <section class="contenido" aria-labelledby="titulo-principal">
+      <p class="etiqueta">Industria · Tecnología · Precisión</p>
+      <h1 id="titulo-principal">MECANIZADO</h1>
+      <p class="subtitulo">Tecnología, precisión e innovación industrial</p>
 
-  <!-- CONTENIDO PROVISIONAL (Sprint 1: sustituidlo por vuestra portada) -->
-  <main class="flex-1 max-w-5xl mx-auto px-4 py-16">
-    <p class="uppercase tracking-widest text-sm text-slate-500">Mecanizado de precisión desde 1994</p>
-    <h1 class="text-4xl font-bold mt-2">Bienvenido al taller conectado de TXIRBIL</h1>
-    <p class="mt-4 text-lg text-slate-600 max-w-2xl">
-      Esta web mostrará cómo la nube y las tecnologías digitales ayudan a un taller de mecanizado:
-      partes de trabajo digitales, máquinas conectadas y propuestas de mejora.
-    </p>
-    <p class="mt-8 text-xs text-slate-400">Página provisional de la plantilla de clase.</p>
+      <form id="formulario-busqueda" class="buscador" role="search">
+        <label for="texto-busqueda" class="sr-only">Buscar contenido de mecanizado</label>
+        <svg class="icono-busqueda" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16.5 16.5 4 4"></path>
+        </svg>
+        <input
+          id="texto-busqueda"
+          name="busqueda"
+          type="search"
+          placeholder="Busca mecanizado, precisión..."
+          autocomplete="off"
+        >
+        <button type="submit">Buscar</button>
+      </form>
+
+      <div id="resultados" class="resultados" aria-live="polite"></div>
+    </section>
   </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
-    TXIRBIL Mecanizados S.L. · Empresa ficticia con fines educativos
-  </footer>
+  <script src="js/buscador.js"></script>
 </body>
 </html>
