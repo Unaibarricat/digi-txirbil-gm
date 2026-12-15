@@ -3,40 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mecanizado industrial: tecnología, precisión e innovación.">
-  <title>Mecanizado | Tecnología y precisión industrial</title>
+  <meta name="description" content="TXIRBIL Mecanizados S.L. Taller Conectado: mecanizado de precisión y digitalización industrial.">
+  <title>TXIRBIL Mecanizados S.L. · Taller Conectado</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <main class="portada">
-    <div class="fondo" aria-hidden="true"></div>
-    <div class="capa" aria-hidden="true"></div>
+  <header class="cabecera">
+    <div class="contenedor barra-cabecera">
+      <a class="marca" href="index.html" aria-label="Inicio TXIRBIL">
+        <span class="marca-icono">TX</span>
+        <span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span>
+      </a>
+      <button id="boton-menu" class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+        <a class="activo" href="index.html">Portada</a>
+        <a href="nube.html">La nube</a>
+        <a href="partes.html">Partes</a>
+        <a href="maquina-conectada.html">Máquina conectada</a>
+        <a href="tecnologias.html">Tecnologías</a>
+        <a href="propuesta.html">Propuesta</a>
+        <a href="parque-empresa.html">Empresa y máquinas</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="contenido" aria-labelledby="titulo-principal">
-      <p class="etiqueta">Industria · Tecnología · Precisión</p>
-      <h1 id="titulo-principal">MECANIZADO</h1>
-      <p class="subtitulo">Tecnología, precisión e innovación industrial</p>
+  <main>
+    <section class="hero">
+      <div class="hero-contenido">
+        <span class="etiqueta">Mecanizado de precisión · Bizkaia</span>
+        <h1><strong>TXIRBIL</strong> Mecanizados S.L.</h1>
+        <p>Taller Conectado: precisión, tecnología y datos para fabricar piezas bajo plano para la industria.</p>
+        <div class="acciones">
+          <a class="boton" href="#empresa">Conocer TXIRBIL</a>
+          <a class="boton-secundario" href="maquina-conectada.html">Ver datos IoT</a>
+        </div>
+      </div>
+    </section>
 
-      <form id="formulario-busqueda" class="buscador" role="search">
-        <label for="texto-busqueda" class="sr-only">Buscar contenido de mecanizado</label>
-        <svg class="icono-busqueda" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m16.5 16.5 4 4"></path>
-        </svg>
-        <input
-          id="texto-busqueda"
-          name="busqueda"
-          type="search"
-          placeholder="Busca mecanizado, precisión..."
-          autocomplete="off"
-        >
-        <button type="submit">Buscar</button>
-      </form>
+    <section id="empresa" class="seccion">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="etiqueta">La empresa</span>
+          <h2>Un taller industrial que conecta precisión y tecnología</h2>
+          <p>TXIRBIL es una empresa ficticia creada para un proyecto de clase. La palabra <strong>Txirbil</strong> significa «viruta» en euskera.</p>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta tarjeta-destacada">
+            <span class="numero">34</span>
+            <h3>Personas en la plantilla</h3>
+            <p>Taller de mecanizado de precisión situado en Bizkaia.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="icono">P</span>
+            <h3>Piezas bajo plano</h3>
+            <p>Fabricamos ejes, casquillos, bridas, piñones y soportes para otras empresas.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="icono">S</span>
+            <h3>Sectores industriales</h3>
+            <p>Trabajamos para los sectores eólico, ferroviario y aeronáutico.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      <div id="resultados" class="resultados" aria-live="polite"></div>
+    <section class="seccion seccion-oscura">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="etiqueta">El encargo</span>
+          <h2>Un aprendiz entra en el taller mediante formación dual</h2>
+          <p>El usuario de esta web ha entrado en TXIRBIL como aprendiz de mecanizado. La directora de operaciones, <strong>Amaia Larrea</strong>, sabe que las nuevas generaciones están familiarizadas con la tecnología y le encarga digitalizar el taller.</p>
+        </div>
+        <blockquote class="cita">
+          «Queremos digitalizar el taller, pero no sabemos por dónde empezar. Necesito una web que explique a la plantilla qué es la nube y las tecnologías digitales, que sustituya los partes de papel y que nos enseñe los datos de las máquinas que hemos conectado. Al final, quiero que me propongas qué tecnologías comprar».
+          <strong>Amaia Larrea · Directora de operaciones</strong>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="seccion seccion-medio">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="etiqueta">Situación actual</span>
+          <h2>Los cinco problemas del taller</h2>
+          <p>La web explica los problemas y propone soluciones paso a paso.</p>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta">
+            <span class="numero">01</span>
+            <h3>Partes de trabajo en papel</h3>
+            <p>Se pierden, tienen letra ilegible y alguien tiene que pasar los datos manualmente al ordenador.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">02</span>
+            <h3>Sin datos en tiempo real</h3>
+            <p>No se sabe cuántas piezas se fabrican durante el día, cuántas salen defectuosas ni qué incidencias hay.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">03</span>
+            <h3>Averías inesperadas</h3>
+            <p>El 3 de noviembre de 2026, el torno TC-02 sufrió una avería por rodamiento del husillo. Estuvo parado más de un día y se retrasaron pedidos.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">04</span>
+            <h3>Poca formación digital</h3>
+            <p>Parte de la plantilla no conoce conceptos como la nube, IoT e Industria 4.0.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">05</span>
+            <h3>Ordenadores antiguos</h3>
+            <p>No existen copias de seguridad adecuadas. Si se estropea el ordenador de oficina, se puede perder toda la información.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="etiqueta">Buscar</span>
+          <h2>Encuentra una sección</h2>
+        </div>
+        <form id="formulario-busqueda" class="formulario" role="search">
+          <div class="campo campo-ancho">
+            <label for="texto-busqueda">¿Qué quieres consultar?</label>
+            <input id="texto-busqueda" type="search" placeholder="Ejemplo: sensores, partes, nube…">
+          </div>
+          <button class="boton" type="submit">Buscar</button>
+          <div id="resultados" class="campo-ancho"></div>
+        </form>
+      </div>
     </section>
   </main>
 
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <div><strong>TXIRBIL Mecanizados S.L.</strong><br>Taller Conectado · Proyecto escolar de Digitalización</div>
+      <div>Empresa ficticia · 34 personas · Bizkaia</div>
+    </div>
+  </footer>
+  <script src="js/comun.js"></script>
   <script src="js/buscador.js"></script>
 </body>
 </html>

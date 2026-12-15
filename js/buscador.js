@@ -1,82 +1,43 @@
-// Contenido que puede encontrar el buscador.
-const contenidoDisponible = [
-  {
-    titulo: "Mecanizado",
-    descripcion: "Procesos industriales para fabricar piezas con precisión.",
-    palabras: "mecanizado fabricación piezas industria"
-  },
-  {
-    titulo: "Tecnología industrial",
-    descripcion: "Máquinas y sistemas digitales aplicados al trabajo de precisión.",
-    palabras: "tecnología máquinas digitales cnc"
-  },
-  {
-    titulo: "Precisión",
-    descripcion: "Control de medidas y acabados para obtener piezas de calidad.",
-    palabras: "precisión medidas calidad control"
-  },
-  {
-    titulo: "Innovación industrial",
-    descripcion: "Nuevas soluciones que hacen más eficiente la producción.",
-    palabras: "innovación industrial producción eficiencia"
-  },
-  {
-    titulo: "Torno CNC",
-    descripcion: "Maquinaria de control numérico para mecanizar piezas.",
-    palabras: "torno cnc maquinaria máquina"
-  },
-  {
-    titulo: "Fresadora",
-    descripcion: "Herramienta industrial para cortar y dar forma a materiales.",
-    palabras: "fresadora corte forma materiales"
-  }
+// Buscador sencillo de la portada.
+const buscador = document.getElementById("formulario-busqueda");
+const textoBuscado = document.getElementById("texto-busqueda");
+const resultados = document.getElementById("resultados");
+
+const paginas = [
+  { nombre: "La nube en TXIRBIL", texto: "nube cloud iaas paas saas servicios", enlace: "nube.html" },
+  { nombre: "Partes de trabajo", texto: "parte formulario tablet qr operario", enlace: "partes.html" },
+  { nombre: "Máquinas conectadas", texto: "iot sensores tc-02 cm-02 vibración temperatura", enlace: "maquina-conectada.html" },
+  { nombre: "Tecnologías habilitadoras", texto: "industria 4.0 robot inteligencia artificial", enlace: "tecnologias.html" },
+  { nombre: "Propuesta de digitalización", texto: "compra presupuesto inversión prioridad", enlace: "propuesta.html" },
+  { nombre: "Parque de maquinaria", texto: "máquinas torno centro mecanizado", enlace: "parque-empresa.html" }
 ];
 
-const formulario = document.getElementById("formulario-busqueda");
-const entrada = document.getElementById("texto-busqueda");
-const contenedorResultados = document.getElementById("resultados");
+if (buscador) {
+  buscador.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    const consulta = textoBuscado.value.trim().toLowerCase();
+    resultados.innerHTML = "";
 
-// Busca coincidencias en el título, descripción y palabras clave.
-function buscarContenido(texto) {
-  const textoNormalizado = texto.trim().toLowerCase();
+    if (!consulta) {
+      resultados.innerHTML = '<p class="mensaje error visible">Escribe una palabra para buscar.</p>';
+      return;
+    }
 
-  if (textoNormalizado === "") {
-    return [];
-  }
+    const coincidencias = paginas.filter((pagina) =>
+      (pagina.nombre + " " + pagina.texto).toLowerCase().includes(consulta)
+    );
 
-  return contenidoDisponible.filter((contenido) => {
-    const textoContenido = (
-      contenido.titulo + " " +
-      contenido.descripcion + " " +
-      contenido.palabras
-    ).toLowerCase();
+    if (coincidencias.length === 0) {
+      resultados.innerHTML = '<p class="mensaje error visible">No se ha encontrado esa sección.</p>';
+      return;
+    }
 
-    return textoContenido.includes(textoNormalizado);
+    coincidencias.forEach((pagina) => {
+      const enlace = document.createElement("a");
+      enlace.href = pagina.enlace;
+      enlace.className = "boton";
+      enlace.textContent = pagina.nombre;
+      resultados.appendChild(enlace);
+    });
   });
 }
-
-// Muestra los resultados dentro de la portada.
-function mostrarResultados(resultados) {
-  contenedorResultados.innerHTML = "";
-
-  if (resultados.length === 0) {
-    contenedorResultados.innerHTML =
-      '<p class="sin-resultados">No se encontraron resultados. Prueba con "CNC" o "precisión".</p>';
-    return;
-  }
-
-  resultados.forEach((resultado) => {
-    const elemento = document.createElement("div");
-    elemento.className = "resultado";
-    elemento.innerHTML =
-      "<strong>" + resultado.titulo + "</strong>" +
-      "<span>" + resultado.descripcion + "</span>";
-    contenedorResultados.appendChild(elemento);
-  });
-}
-
-formulario.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  const resultados = buscarContenido(entrada.value);
-  mostrarResultados(resultados);
-});
