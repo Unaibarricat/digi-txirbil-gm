@@ -3,75 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Partes de trabajo digitales · TXIRBIL</title>
+  <title>Partes · TXIRBIL Mecanizados</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor barra-cabecera">
-      <a class="marca" href="index.html"><span class="marca-icono">TX</span><span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span></a>
+      <a class="marca" href="index.html"><span class="marca-cuadrado">TX</span><span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span></a>
       <button id="boton-menu" class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-      <nav id="menu-principal" class="menu" aria-label="Navegación principal"><a href="index.html">Portada</a><a href="nube.html">La nube</a><a class="activo" href="partes.html">Partes</a><a href="maquina-conectada.html">Máquina conectada</a><a href="tecnologias.html">Tecnologías</a><a href="propuesta.html">Propuesta</a><a href="parque-empresa.html">Empresa y máquinas</a></nav>
+      <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="nube.html">La nube</a><a class="activo" href="partes.html">Partes</a><a href="maquina-conectada.html">Máquina conectada</a><a href="tecnologias.html">Tecnologías</a><a href="propuesta.html">Propuesta</a>
+      </nav>
     </div>
   </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-contenido"><span class="etiqueta">Formulario digital</span><h1>Partes de trabajo <strong>desde la tablet</strong></h1><p>El operario rellena el parte en la tablet, se guarda en el navegador y aparece en el historial sin pasar datos a mano.</p></div>
-    </section>
-
-    <section id="formulario-parte" class="seccion">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Nuevo parte</span><h2>Rellena el parte de trabajo</h2><p>Los datos se guardan en este navegador con <strong>localStorage</strong>. Esta demostración no envía datos personales a Internet.</p></div>
-        <div id="mensaje-parte" class="mensaje" role="status"></div>
-        <form id="formulario-partes" class="formulario">
-          <div class="campo"><label for="nombre">Nombre del trabajador</label><input id="nombre" name="nombre" required autocomplete="name"></div>
-          <div class="campo"><label for="maquina">Código de máquina</label><select id="maquina" name="maquina" required><option value="">Selecciona una máquina</option><option>TC-01</option><option>TC-02</option><option>TC-03</option><option>CM-01</option><option>CM-02</option><option>CM-03</option><option>RE-01</option><option>FC-01</option></select></div>
-          <div class="campo"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required></div>
-          <div class="campo"><label for="turno">Turno</label><select id="turno" name="turno" required><option value="">Selecciona un turno</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select></div>
-          <div class="campo"><label for="piezas">Piezas fabricadas</label><input id="piezas" name="piezas" type="number" min="0" step="1" required></div>
-          <div class="campo"><label for="defectuosas">Piezas defectuosas</label><input id="defectuosas" name="defectuosas" type="number" min="0" step="1" required></div>
-          <div class="campo"><label for="tiempo">Tiempo trabajado (horas)</label><input id="tiempo" name="tiempo" type="number" min="0" max="24" step="0.25" required></div>
-          <div class="campo"><label for="incidencias">Incidencias</label><select id="incidencias" name="incidencias" required><option value="">Selecciona</option><option>No</option><option>Sí</option></select></div>
-          <div class="campo campo-ancho"><label for="observaciones">Observaciones</label><textarea id="observaciones" name="observaciones" placeholder="Describe la incidencia o cualquier dato útil"></textarea></div>
-          <button class="boton" type="submit">Enviar y guardar parte</button>
-          <button id="limpiar-formulario" class="boton-secundario" type="button">Limpiar</button>
-        </form>
-      </div>
-    </section>
-
-    <section class="seccion seccion-medio">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Código QR</span><h2>Escanea para abrir el formulario</h2><p>El QR apunta a esta misma sección usando la dirección real de la página desplegada.</p></div>
-        <div class="cuadricula">
-          <article class="tarjeta"><div id="codigo-qr" aria-label="Código QR del formulario"></div><p><strong>Escanea para rellenar tu parte.</strong></p></article>
-          <article class="tarjeta"><h3>Uso desde tablet</h3><p>Se coloca el QR en cada máquina. El operario lo escanea con el teléfono o la tablet y abre el formulario directo.</p><p>Para imprimirlo en grande, utiliza la impresión del navegador.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Historial</span><h2>Últimos partes enviados</h2><p>Consulta los partes guardados en este navegador. Puedes filtrar por máquina y fecha.</p></div>
-        <div class="tarjetas-indicadores">
-          <div class="indicador"><span>Partes</span><strong id="total-partes">0</strong></div>
-          <div class="indicador"><span>Piezas fabricadas</span><strong id="total-piezas">0</strong></div>
-          <div class="indicador"><span>Piezas defectuosas</span><strong id="total-defectuosas">0</strong></div>
-          <div class="indicador"><span>Incidencias</span><strong id="total-incidencias">0</strong></div>
-        </div>
-        <div class="panel-controles">
-          <div class="campo"><label for="filtro-maquina">Máquina</label><select id="filtro-maquina"><option value="">Todas</option><option>TC-01</option><option>TC-02</option><option>TC-03</option><option>CM-01</option><option>CM-02</option><option>CM-03</option><option>RE-01</option><option>FC-01</option></select></div>
-          <div class="campo"><label for="filtro-fecha">Fecha</label><input id="filtro-fecha" type="date"></div>
-          <button id="actualizar-partes" class="boton" type="button">Actualizar</button>
-        </div>
-        <div class="tabla-contenedor"><table><thead><tr><th>Fecha</th><th>Trabajador</th><th>Máquina</th><th>Turno</th><th>Piezas</th><th>Defectuosas</th><th>Tiempo</th><th>Incidencia</th><th>Observaciones</th></tr></thead><tbody id="tabla-partes"><tr><td colspan="9">No hay partes guardados.</td></tr></tbody></table></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="pie"><div class="contenedor pie-contenido"><div><strong>TXIRBIL Mecanizados S.L.</strong><br>Taller Conectado</div><div><a href="index.html">Volver a la portada</a></div></div></footer>
+  <main class="pagina-vacia"><div class="contenedor"><h1>Partes de trabajo</h1></div></main>
+  <footer class="pie"><div class="contenedor"><strong>TXIRBIL Mecanizados S.L.</strong><br>Taller Conectado</div></footer>
   <script src="js/comun.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="js/partes.js"></script>
 </body>
 </html>

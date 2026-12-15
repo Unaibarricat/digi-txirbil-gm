@@ -9,20 +9,28 @@
 <body>
   <header class="cabecera">
     <div class="contenedor barra-cabecera">
-      <a class="marca" href="index.html"><span class="marca-icono">TX</span><span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span></a>
+      <a class="marca" href="index.html" aria-label="Inicio TXIRBIL">
+        <span class="marca-cuadrado">TX</span>
+        <span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span>
+      </a>
       <button id="boton-menu" class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav id="menu-principal" class="menu" aria-label="Navegación principal">
-        <a href="index.html">Portada</a><a class="activo" href="nube.html">La nube</a><a href="partes.html">Partes</a><a href="maquina-conectada.html">Máquina conectada</a><a href="tecnologias.html">Tecnologías</a><a href="propuesta.html">Propuesta</a><a href="parque-empresa.html">Empresa y máquinas</a>
+        <a href="index.html">Inicio</a>
+        <a class="activo" href="nube.html">La nube</a>
+        <a href="partes.html">Partes</a>
+        <a href="maquina-conectada.html">Máquina conectada</a>
+        <a href="tecnologias.html">Tecnologías</a>
+        <a href="propuesta.html">Propuesta</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-contenido">
-        <span class="etiqueta">Conceptos digitales</span>
+      <div class="contenedor hero-contenido">
+        <span class="etiqueta">Conceptos cloud</span>
         <h1>La nube en <strong>TXIRBIL</strong></h1>
-        <p>La nube permite guardar archivos y usar programas a través de Internet. No es una nube del cielo: son ordenadores de empresas proveedoras que trabajan para nosotros.</p>
+        <p>La nube es usar ordenadores, almacenamiento y programas de otra empresa a través de Internet, en lugar de tenerlo todo instalado en el taller.</p>
       </div>
     </section>
 
@@ -30,28 +38,42 @@
       <div class="contenedor">
         <div class="cabecera-seccion">
           <span class="etiqueta">Qué es</span>
-          <h2>Guardar y trabajar desde cualquier dispositivo</h2>
-          <p>En una empresa de mecanizado, la nube puede guardar planos, partes, datos de máquinas y copias. Se puede consultar desde una tablet, un móvil o un ordenador con Internet.</p>
+          <h2>Un taller de datos en Internet</h2>
+          <p>En TXIRBIL, la nube podría guardar planos, partes y datos de máquinas. Una persona podría abrirlos desde una tablet, un móvil o un ordenador con conexión.</p>
         </div>
-        <div class="cuadricula">
-          <article class="tarjeta"><span class="icono">1</span><h3>Archivos locales</h3><p>Están en un ordenador concreto. Si falla el equipo, el archivo puede perderse. Para compartirlo hay que enviarlo por correo o llevarlo en una memoria.</p></article>
-          <article class="tarjeta tarjeta-destacada"><span class="icono">2</span><h3>Archivos en la nube</h3><p>Se guardan en Internet. Varias personas pueden abrir la misma información y ver cambios sincronizados desde dispositivos distintos.</p></article>
-          <article class="tarjeta"><span class="icono">3</span><h3>Una copia no es suficiente</h3><p>La nube ayuda con las copias, pero conviene tener una copia adicional y controlar permisos. La seguridad también depende de la empresa.</p></article>
+        <div class="esquema" aria-label="Esquema de la nube">
+          <div class="esquema-paso"><strong>1. Dispositivo</strong><span>Tablet o ordenador</span></div>
+          <div class="esquema-paso"><strong>2. Internet</strong><span>Conexión de red</span></div>
+          <div class="esquema-paso"><strong>3. Proveedor</strong><span>Ordenadores de la nube</span></div>
+          <div class="esquema-paso"><strong>4. Información</strong><span>Archivos y programas</span></div>
         </div>
+        <p>El dispositivo pide el archivo o programa. Internet lo lleva al proveedor. El proveedor guarda la información y responde al dispositivo.</p>
       </div>
     </section>
 
     <section class="seccion seccion-oscura">
       <div class="contenedor">
         <div class="cabecera-seccion">
-          <span class="etiqueta">IaaS · PaaS · SaaS</span>
-          <h2>Tres formas de utilizar servicios en la nube</h2>
-          <p>Se puede comparar con un taller: alquilar una nave, alquilar un taller montado o comprar una pieza terminada.</p>
+          <span class="etiqueta">Modelos de servicio</span>
+          <h2>IaaS, PaaS y SaaS</h2>
+          <p>Los tres modelos se pueden entender con ejemplos de taller.</p>
         </div>
         <div class="cuadricula">
-          <article class="tarjeta tarjeta-oscura"><span class="numero">IaaS</span><h3>Infraestructura como servicio</h3><p>Se alquilan servidores y almacenamiento. TXIRBIL podría utilizar IaaS para montar una plataforma propia de datos de máquinas.</p></article>
-          <article class="tarjeta tarjeta-oscura"><span class="numero">PaaS</span><h3>Plataforma como servicio</h3><p>El proveedor ofrece la plataforma preparada. TXIRBIL podría crear una aplicación de partes sin gestionar servidores.</p></article>
-          <article class="tarjeta tarjeta-oscura"><span class="numero">SaaS</span><h3>Software como servicio</h3><p>Se utiliza un programa terminado desde el navegador. TXIRBIL podría usar SaaS para hojas colaborativas, correo o gestión documental.</p></article>
+          <article class="tarjeta">
+            <h3>IaaS · Infraestructura</h3>
+            <p><strong>Idea:</strong> te alquilan la nave y las máquinas, y tú pones todo lo demás.</p>
+            <p><strong>Ejemplo TXIRBIL:</strong> alquilar servidores y almacenamiento para instalar nuestra propia plataforma de datos.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>PaaS · Plataforma</h3>
+            <p><strong>Idea:</strong> te dan el taller montado, y tú solo traes tus planos (tu código).</p>
+            <p><strong>Ejemplo TXIRBIL:</strong> usar una plataforma preparada para crear una aplicación de partes sin gestionar servidores.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>SaaS · Software</h3>
+            <p><strong>Idea:</strong> compras la pieza terminada; solo la usas.</p>
+            <p><strong>Ejemplo TXIRBIL:</strong> usar una hoja colaborativa desde el navegador sin instalar ni mantener el programa.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -59,60 +81,135 @@
     <section class="seccion">
       <div class="contenedor">
         <div class="cabecera-seccion">
+          <span class="etiqueta">Tipos de nube</span>
+          <h2>Nube pública, privada e híbrida</h2>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta">
+            <h3>Nube pública</h3>
+            <p>Los recursos se comparten entre muchos clientes. Es la opción habitual de servicios como Google o GitHub.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Nube privada</h3>
+            <p>Los recursos están dedicados a una sola empresa. TXIRBIL podría tener una nube privada para datos sensibles.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Nube híbrida</h3>
+            <p>Combina nube pública y privada. TXIRBIL podría guardar datos comunes en la pública y datos sensibles en la privada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-gris">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
           <span class="etiqueta">Servicios del proyecto</span>
-          <h2>Qué servicios se utilizan en esta web</h2>
-          <p>Esta tabla describe el uso que hace el proyecto. No significa que TXIRBIL ya haya contratado estos servicios.</p>
+          <h2>Qué servicios usa este proyecto</h2>
+          <p>La tabla explica el uso del proyecto. No significa que TXIRBIL haya contratado estos servicios.</p>
         </div>
         <div class="tabla-contenedor">
           <table>
-            <thead><tr><th>Servicio</th><th>Para qué se utiliza</th><th>Modelo</th><th>Precio</th><th>Si falla</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Para qué lo usamos</th>
+                <th>Modelo</th>
+                <th>Gratis o de pago</th>
+                <th>Si deja de funcionar</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>GitHub</td><td>Guardar el código y el historial de cambios.</td><td>SaaS</td><td>Plan gratuito para este proyecto.</td><td>No se puede consultar el repositorio en línea.</td></tr>
-              <tr><td>GitHub Pages</td><td>Publicar la web estática.</td><td>PaaS</td><td>Incluido en GitHub para este proyecto.</td><td>La web publicada puede quedar fuera de servicio.</td></tr>
-              <tr><td>Codespaces</td><td>Trabajar con el proyecto desde un entorno conectado.</td><td>PaaS</td><td>Puede consumir minutos según el plan.</td><td>El entorno no abre, pero el código sigue en GitHub.</td></tr>
-              <tr><td>Copilot</td><td>Ayudar a escribir y explicar código.</td><td>SaaS</td><td>Según el plan.</td><td>Se puede seguir trabajando sin esa ayuda.</td></tr>
-              <tr><td>Google Forms</td><td>Recoger respuestas de partes de trabajo.</td><td>SaaS</td><td>Plan gratuito habitual.</td><td>El formulario no acepta respuestas nuevas.</td></tr>
-              <tr><td>Google Sheets</td><td>Guardar y publicar respuestas como hoja de cálculo.</td><td>SaaS</td><td>Plan gratuito habitual.</td><td>La hoja o el CSV publicado pueden no actualizarse.</td></tr>
+              <tr>
+                <td>GitHub</td>
+                <td>Guardar el código y el historial de cambios.</td>
+                <td>SaaS</td>
+                <td>Gratis para este repositorio público.</td>
+                <td>No se podría consultar el repositorio en Internet.</td>
+              </tr>
+              <tr>
+                <td>GitHub Pages</td>
+                <td>Publicar la web estática.</td>
+                <td>PaaS</td>
+                <td>Gratis para sitios públicos.</td>
+                <td>La dirección publicada dejaría de mostrar la web.</td>
+              </tr>
+              <tr>
+                <td>Codespaces</td>
+                <td>Editar el proyecto desde un entorno conectado.</td>
+                <td>PaaS</td>
+                <td>Gratuito con límites de uso según la cuenta.</td>
+                <td>El entorno no abriría, pero el código seguiría en GitHub.</td>
+              </tr>
+              <tr>
+                <td>Copilot</td>
+                <td>Ayudar a escribir y explicar código.</td>
+                <td>SaaS</td>
+                <td>Según el plan de la cuenta.</td>
+                <td>Se podría seguir trabajando sin esa ayuda.</td>
+              </tr>
+              <tr>
+                <td>Google Forms</td>
+                <td>Recoger respuestas de formularios.</td>
+                <td>SaaS</td>
+                <td>Gratis para uso básico.</td>
+                <td>El formulario no aceptaría respuestas nuevas.</td>
+              </tr>
+              <tr>
+                <td>Google Sheets</td>
+                <td>Guardar y organizar respuestas en una hoja.</td>
+                <td>SaaS</td>
+                <td>Gratis para uso básico.</td>
+                <td>La hoja y sus datos no podrían consultarse en línea.</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="seccion seccion-medio">
-      <div class="contenedor">
-        <div class="cabecera-seccion">
-          <span class="etiqueta">Ventajas e inconvenientes</span>
-          <h2>¿Qué aporta a TXIRBIL?</h2>
-        </div>
-        <div class="cuadricula">
-          <article class="tarjeta"><h3>Ventaja 1: acceso</h3><p>Se puede consultar información desde distintos dispositivos.</p></article>
-          <article class="tarjeta"><h3>Ventaja 2: colaboración</h3><p>Varias personas pueden trabajar sobre la misma hoja o documento.</p></article>
-          <article class="tarjeta"><h3>Ventaja 3: copias</h3><p>El proveedor puede mantener copias y historial de versiones.</p></article>
-          <article class="tarjeta"><h3>Inconveniente 1: Internet</h3><p>Si falla la conexión, no se puede acceder a la información.</p></article>
-          <article class="tarjeta"><h3>Inconveniente 2: proveedor</h3><p>Dependemos de su disponibilidad, sus cambios y sus condiciones.</p></article>
-          <article class="tarjeta"><h3>Inconveniente 3: datos fuera</h3><p>La información está en equipos externos y necesita permisos y protección.</p></article>
-        </div>
-      </div>
-    </section>
-
     <section class="seccion">
       <div class="contenedor">
         <div class="cabecera-seccion">
-          <span class="etiqueta">Seguridad en la nube</span>
-          <h2>Permisos, datos públicos y copias</h2>
+          <span class="etiqueta">Ventajas e inconvenientes</span>
+          <h2>Qué aporta a TXIRBIL</h2>
         </div>
         <div class="cuadricula">
-          <article class="tarjeta"><h3>Permisos</h3><p>El formulario puede aceptar respuestas; la hoja debe limitar quién puede editarla. Se recomienda que la plantilla tenga permiso de lectura y solo responsables tengan permiso de edición.</p></article>
-          <article class="tarjeta"><h3>Datos públicos</h3><p>Los datos publicados en una hoja pública pueden verlos cualquiera. Por eso se utilizan códigos de operario (OP-01, OP-02…) y nunca nombres personales.</p></article>
-          <article class="tarjeta"><h3>Historial y copia</h3><p>Se puede recuperar una versión anterior desde el historial de la hoja. También conviene descargar una copia periódica y guardar una copia adicional.</p></article>
-          <article class="tarjeta"><h3>Verificación en dos pasos</h3><p>La verificación en dos pasos añade una segunda prueba al iniciar sesión. Protege la cuenta aunque alguien conozca la contraseña.</p></article>
+          <article class="tarjeta">
+            <h3>Ventaja 1: acceso desde cualquier sitio</h3>
+            <p>El personal podría consultar planos y datos desde diferentes dispositivos con Internet.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Ventaja 2: sin comprar servidores</h3>
+            <p>El proveedor mantiene la infraestructura y TXIRBIL evita comprar equipos grandes al empezar.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Ventaja 3: copias automáticas</h3>
+            <p>Muchos servicios hacen copias y guardan versiones, aunque también conviene tener una copia adicional.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Inconveniente 1: depende de Internet</h3>
+            <p>Si falla la conexión, no se puede abrir la información o el programa.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Inconveniente 2: depende del proveedor</h3>
+            <p>La empresa depende de que el proveedor esté disponible y mantenga el servicio.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Inconveniente 3: datos fuera del taller</h3>
+            <p>Los datos están en equipos de otra empresa y necesitan permisos, seguridad y una buena gestión.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie"><div class="contenedor pie-contenido"><div><strong>TXIRBIL Mecanizados S.L.</strong><br>Taller Conectado</div><div><a href="index.html">Volver a la portada</a></div></div></footer>
+  <footer class="pie">
+    <div class="contenedor">
+      <strong>TXIRBIL Mecanizados S.L.</strong><br>
+      Taller Conectado · Proyecto escolar de Digitalización
+    </div>
+  </footer>
   <script src="js/comun.js"></script>
 </body>
 </html>

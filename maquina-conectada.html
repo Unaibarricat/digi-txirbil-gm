@@ -3,110 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Máquinas conectadas · TXIRBIL</title>
+  <title>Máquina conectada · TXIRBIL Mecanizados</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor barra-cabecera">
-      <a class="marca" href="index.html"><span class="marca-icono">TX</span><span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span></a>
+      <a class="marca" href="index.html"><span class="marca-cuadrado">TX</span><span>TXIRBIL Mecanizados S.L.<span>Taller Conectado</span></span></a>
       <button id="boton-menu" class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-      <nav id="menu-principal" class="menu" aria-label="Navegación principal"><a href="index.html">Portada</a><a href="nube.html">La nube</a><a href="partes.html">Partes</a><a class="activo" href="maquina-conectada.html">Máquina conectada</a><a href="tecnologias.html">Tecnologías</a><a href="propuesta.html">Propuesta</a><a href="parque-empresa.html">Empresa y máquinas</a></nav>
+      <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="nube.html">La nube</a><a href="partes.html">Partes</a><a class="activo" href="maquina-conectada.html">Máquina conectada</a><a href="tecnologias.html">Tecnologías</a><a href="propuesta.html">Propuesta</a>
+      </nav>
     </div>
   </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-contenido"><span class="etiqueta">Sistema IoT</span><h1>Datos reales de las <strong>máquinas conectadas</strong></h1><p>TC-02 y CM-02 envían datos cada 10 minutos. Esta página lee todos los registros reales del archivo CSV y permite filtrar por máquina y fechas.</p></div>
-    </section>
-
-    <section class="seccion">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Datos del CSV</span><h2>Panel de sensores</h2><p>Los datos están entre el 5 de octubre y el 13 de noviembre de 2026. Las fechas y valores proceden de <code>datos/sensores_maquinas.csv</code>.</p></div>
-        <div id="error-datos" class="mensaje error" role="alert"></div>
-        <div class="panel-controles">
-          <div class="campo"><label for="selector-maquina">Máquina</label><select id="selector-maquina"><option value="TC-02">TC-02 · Torno CNC</option><option value="CM-02">CM-02 · Centro de mecanizado</option></select></div>
-          <div class="campo"><label for="fecha-desde">Desde</label><input id="fecha-desde" type="date"></div>
-          <div class="campo"><label for="fecha-hasta">Hasta</label><input id="fecha-hasta" type="date"></div>
-        </div>
-        <div class="tarjetas-indicadores">
-          <div class="indicador"><span>Última vibración</span><strong id="indicador-vibracion">—</strong></div>
-          <div class="indicador"><span>Última temperatura</span><strong id="indicador-temperatura">—</strong></div>
-          <div class="indicador"><span>Último consumo</span><strong id="indicador-consumo">—</strong></div>
-          <div class="indicador"><span>Último contador</span><strong id="indicador-piezas">—</strong></div>
-        </div>
-        <div class="tarjetas-indicadores">
-          <div class="indicador"><span>Horas trabajando</span><strong id="indicador-horas-trabajando">—</strong></div>
-          <div class="indicador"><span>Horas paradas</span><strong id="indicador-horas-paradas">—</strong></div>
-          <div class="indicador"><span>Piezas del periodo</span><strong id="indicador-piezas-periodo">—</strong></div>
-          <div class="indicador"><span>Vibración máxima</span><strong id="indicador-vibracion-maxima">—</strong></div>
-        </div>
-        <div class="semaforo">
-          <div><h3 id="semaforo-titulo">Semáforo de vibración</h3><p id="semaforo-texto">Selecciona un periodo para ver el último valor disponible.</p></div>
-          <div id="semaforo-luz" class="semaforo-luz" aria-label="Estado del semáforo"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion seccion-medio">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Evolución</span><h2>Seis gráficos interactivos</h2><p>Los puntos muestran los registros reales. Para leerlos mejor, se agrupan por hora calculando la media de los registros de cada hora.</p></div>
-        <div class="panel-graficos">
-          <article class="grafico"><h3>Temperatura del husillo</h3><canvas id="grafico-temperatura"></canvas></article>
-          <article class="grafico"><h3>Vibración</h3><canvas id="grafico-vibracion"></canvas></article>
-          <article class="grafico"><h3>Revoluciones RPM</h3><canvas id="grafico-rpm"></canvas></article>
-          <article class="grafico"><h3>Consumo eléctrico</h3><canvas id="grafico-consumo"></canvas></article>
-          <article class="grafico"><h3>Contador de piezas</h3><canvas id="grafico-piezas"></canvas></article>
-          <article class="grafico"><h3>Estado de la máquina</h3><canvas id="grafico-estado"></canvas></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion seccion-oscura">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Sistema IoT</span><h2>Sensor → conectividad → nube → aplicación</h2></div>
-        <div class="esquema-iot">
-          <div class="esquema-paso"><span>1</span><strong>Sensor</strong><p>Temperatura, vibración, consumo y contador.</p></div>
-          <div class="esquema-paso"><span>2</span><strong>Conectividad</strong><p>Los datos salen de la máquina cada 10 minutos.</p></div>
-          <div class="esquema-paso"><span>3</span><strong>Nube</strong><p>La plataforma guarda y organiza los registros.</p></div>
-          <div class="esquema-paso"><span>4</span><strong>Aplicación</strong><p>Esta web filtra, representa y explica los datos.</p></div>
-        </div>
-        <p style="margin-top:24px">El <strong>edge computing</strong> sería procesar datos cerca de la máquina antes de enviarlos. Así se podrían detectar valores extremos rápido y enviar solo información importante a la nube.</p>
-      </div>
-    </section>
-
-    <section class="seccion">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Análisis real</span><h2>¿Podríamos haber evitado la avería?</h2><p>Máquina: <strong>TC-02</strong>. Fecha: <strong>3 de noviembre de 2026</strong>. Turno: <strong>tarde</strong>. Avería: <strong>rodamiento del husillo</strong>. Parada: <strong>más de un día</strong>. Consecuencia: <strong>retraso de pedidos</strong>.</p></div>
-        <div class="alerta alerta-roja"><strong>Respuesta prudente:</strong> los datos sí muestran señales de alerta antes de la avería. Con una vigilancia adecuada se podría haber anticipado una posible avería. Los datos no permiten asegurar que se habría evitado al 100 %.</div>
-        <div class="cuadricula" style="margin-top:22px">
-          <article class="tarjeta"><h3>Vibración</h3><p>La media diaria pasó a amarillo el <strong>26/10/2026</strong> con <strong>2,99 mm/s</strong>. La primera media diaria roja fue el <strong>02/11/2026</strong> con <strong>8,56 mm/s</strong>. También hubo un máximo individual de <strong>7,36 mm/s</strong> el <strong>30/10/2026</strong>.</p></article>
-          <article class="tarjeta"><h3>Temperatura</h3><p>El 26/10/2026 se alcanzaron <strong>45,9 °C</strong>. El 02/11/2026 llegó a <strong>54,3 °C</strong>. La temperatura aumentó al mismo tiempo que la vibración, lo que es coherente con un posible desgaste o fricción del husillo.</p></article>
-          <article class="tarjeta"><h3>Consumo eléctrico</h3><p>El consumo máximo fue <strong>11,17 kW</strong> el 02/11/2026 y <strong>11,90 kW</strong> el 03/11/2026. Los máximos anteriores eran aproximadamente 9–10 kW, por lo que también hubo un aumento.</p></article>
-          <article class="tarjeta"><h3>Estado</h3><p>El 03/11/2026 aparecieron <strong>1 registro en Alarma</strong> y <strong>25 registros Averiada</strong>. El 04/11/2026 los 96 registros estaban en <strong>Averiada</strong>, lo que confirma una parada prolongada.</p></article>
-          <article class="tarjeta"><h3>Comparación con CM-02</h3><p>CM-02 mantuvo vibraciones normales: su máxima diaria quedó por debajo de 2,8 mm/s durante todo el periodo. Esto indica que el cambio del TC-02 no fue común a las dos máquinas.</p></article>
-          <article class="tarjeta"><h3>Días de aviso</h3><p>Desde la primera media amarilla del 26/10 hasta la avería del 03/11 hubo <strong>8 días</strong>. Desde el primer máximo rojo del 30/10 hubo <strong>4 días</strong>. Desde la media roja del 02/11 hubo <strong>1 día</strong>.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion seccion-medio">
-      <div class="contenedor">
-        <div class="cabecera-seccion"><span class="etiqueta">Mantenimiento y alerta</span><h2>Pasar de mantenimiento correctivo a predictivo</h2></div>
-        <div class="cuadricula">
-          <article class="tarjeta"><h3>Mantenimiento correctivo</h3><p>Se repara cuando la máquina ya está averiada.</p></article>
-          <article class="tarjeta"><h3>Mantenimiento preventivo</h3><p>Se revisa cada cierto tiempo, aunque la máquina pueda estar bien.</p></article>
-          <article class="tarjeta tarjeta-destacada"><h3>Mantenimiento predictivo</h3><p>Se revisa cuando los datos muestran señales de riesgo. TXIRBIL debería utilizarlo para el TC-02 y CM-02.</p></article>
-        </div>
-        <div class="alerta" style="margin-top:22px"><strong>Propuesta de alerta:</strong> enviar un mensaje al jefe de taller cuando la vibración supere <strong>2,8 mm/s durante más de una hora</strong>. Si supera <strong>7,1 mm/s</strong>, avisar al responsable de mantenimiento y pedir parar la máquina para revisarla. El aviso debería incluir máquina, hora, valor y enlace a esta página.</div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="pie"><div class="contenedor pie-contenido"><div><strong>TXIRBIL Mecanizados S.L.</strong><br>Taller Conectado</div><div><a href="index.html">Volver a la portada</a></div></div></footer>
+  <main class="pagina-vacia"><div class="contenedor"><h1>Máquina conectada</h1></div></main>
+  <footer class="pie"><div class="contenedor"><strong>TXIRBIL Mecanizados S.L.</strong><br>Taller Conectado</div></footer>
   <script src="js/comun.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="js/maquina.js"></script>
 </body>
 </html>
